@@ -46,6 +46,12 @@ jobs:
     needs: build
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
+       # Download the 'dist/' folder created by the build job
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: Build-artifacts
+          path: dist/
        # Step 5: Copy the built 'dist/' files directly to EC2 Nginx folder via SCP
       - name: Copy Build Files to EC2
         uses: appleboy/scp-action@v0.1.7
